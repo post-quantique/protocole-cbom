@@ -1,0 +1,925 @@
+{
+ "banc": "cbom.fr v0.1",
+ "date": "2026-12-06",
+ "corpus_attendus": 49,
+ "environnement": "Ubuntu 24.04, x86_64 ; exécution locale, sans accès réseau aux cibles ; aucune donnée envoyée à un tiers",
+ "regles_familles": [
+  [
+   "X25519MLKEM768",
+   "X25519\\s*-?\\s*MLKEM\\s*-?\\s*768"
+  ],
+  [
+   "MLKEM768X25519-SSH",
+   "MLKEM768X25519"
+  ],
+  [
+   "ML-KEM",
+   "ML-?KEM|KYBER|MLKEM"
+  ],
+  [
+   "ML-DSA",
+   "ML-?DSA|DILITHIUM|MLDSA"
+  ],
+  [
+   "Ed25519",
+   "ED25519|EDDSA"
+  ],
+  [
+   "X25519",
+   "X25519|CURVE25519|\\bXDH\\b"
+  ],
+  [
+   "EC",
+   "ECDSA|ECDHE?|SECP256R1|\\bP-?256\\b|PRIME256V1|\\bEC\\b|ID-ECPUBLICKEY|ELLIPTIC\\.P256|EC-SECP"
+  ],
+  [
+   "RSA",
+   "RSA"
+  ],
+  [
+   "AES",
+   "AES"
+  ],
+  [
+   "SHA-2",
+   "SHA-?2\\b|SHA-?(224|256|384|512)"
+  ],
+  [
+   "HMAC",
+   "HMAC"
+  ],
+  [
+   "TLS",
+   "\\bTLS"
+  ],
+  [
+   "SSH",
+   "\\bSSH\\b"
+  ]
+ ],
+ "resultats": [
+  {
+   "nom": "sonar-cryptography",
+   "version": "1.6.1",
+   "statut": "teste",
+   "type": "corpus",
+   "format": "cyclonedx",
+   "fichier": "sonar-cryptography-1.6.1.json",
+   "perimetre": [
+    "code (Python, Java, Go)"
+   ],
+   "perimetre_declare": "Code source Java (JCA, BouncyCastle), Python (pyca/cryptography), Go (bibliothèque standard) ; C non pris en charge",
+   "environnement": "SonarQube Community Build 26.12.0.136340, sonar-scanner 8.5.0.16571, JDK 21 (analyse) et JDK 25 (classes Java compilées), règle « Cryptographic Inventory (CBOM) » activée dans un profil dédié",
+   "commande": "sonar-scanner -Dsonar.sources=python,java/src/main/java,go,c -Dsonar.java.binaries=classes",
+   "mesures": {
+    "outil": "sonar-cryptography",
+    "constats_bruts": 39,
+    "hors_nomenclature": 12,
+    "vrais_positifs": 16,
+    "faux_positifs": 0,
+    "manques": 33,
+    "rappel_global": 0.327,
+    "rappel_perimetre": 0.889,
+    "vp_perimetre": 16,
+    "attendus_perimetre": 18,
+    "precision": 1.0,
+    "parametres": {
+     "exacts": [
+      [
+       "go/main.go",
+       "EC"
+      ],
+      [
+       "go/main.go",
+       "ML-KEM"
+      ],
+      [
+       "go/main.go",
+       "RSA"
+      ],
+      [
+       "java/src/main/java/fr/cbom/banc/Operations.java",
+       "EC"
+      ],
+      [
+       "java/src/main/java/fr/cbom/banc/Operations.java",
+       "ML-KEM"
+      ],
+      [
+       "java/src/main/java/fr/cbom/banc/Operations.java",
+       "RSA"
+      ],
+      [
+       "python/operations.py",
+       "AES"
+      ],
+      [
+       "python/operations.py",
+       "EC"
+      ],
+      [
+       "python/operations.py",
+       "RSA"
+      ]
+     ],
+     "errones": [
+      [
+       "go/main.go",
+       "AES"
+      ],
+      [
+       "java/src/main/java/fr/cbom/banc/Operations.java",
+       "AES"
+      ]
+     ],
+     "absents": []
+    },
+    "detail_vp": [
+     [
+      "go/main.go",
+      "AES"
+     ],
+     [
+      "go/main.go",
+      "EC"
+     ],
+     [
+      "go/main.go",
+      "ML-KEM"
+     ],
+     [
+      "go/main.go",
+      "RSA"
+     ],
+     [
+      "go/main.go",
+      "SHA-2"
+     ],
+     [
+      "java/src/main/java/fr/cbom/banc/Operations.java",
+      "AES"
+     ],
+     [
+      "java/src/main/java/fr/cbom/banc/Operations.java",
+      "EC"
+     ],
+     [
+      "java/src/main/java/fr/cbom/banc/Operations.java",
+      "ML-KEM"
+     ],
+     [
+      "java/src/main/java/fr/cbom/banc/Operations.java",
+      "RSA"
+     ],
+     [
+      "java/src/main/java/fr/cbom/banc/Operations.java",
+      "SHA-2"
+     ],
+     [
+      "java/src/main/java/fr/cbom/banc/Operations.java",
+      "X25519"
+     ],
+     [
+      "python/operations.py",
+      "AES"
+     ],
+     [
+      "python/operations.py",
+      "EC"
+     ],
+     [
+      "python/operations.py",
+      "RSA"
+     ],
+     [
+      "python/operations.py",
+      "SHA-2"
+     ],
+     [
+      "python/operations.py",
+      "X25519"
+     ]
+    ],
+    "detail_fp": [],
+    "detail_manques": [
+     [
+      "c/operations.c",
+      "AES"
+     ],
+     [
+      "c/operations.c",
+      "EC"
+     ],
+     [
+      "c/operations.c",
+      "ML-DSA"
+     ],
+     [
+      "c/operations.c",
+      "ML-KEM"
+     ],
+     [
+      "c/operations.c",
+      "RSA"
+     ],
+     [
+      "c/operations.c",
+      "SHA-2"
+     ],
+     [
+      "c/operations.c",
+      "X25519"
+     ],
+     [
+      "certs/client-ecdsa-p256.key",
+      "EC"
+     ],
+     [
+      "certs/client-ecdsa-p256.pem",
+      "EC"
+     ],
+     [
+      "certs/client-ecdsa-p256.pem",
+      "SHA-2"
+     ],
+     [
+      "certs/serveur-rsa2048.key",
+      "RSA"
+     ],
+     [
+      "certs/serveur-rsa2048.pem",
+      "RSA"
+     ],
+     [
+      "certs/serveur-rsa2048.pem",
+      "SHA-2"
+     ],
+     [
+      "certs/signature-ml-dsa-65.key",
+      "ML-DSA"
+     ],
+     [
+      "certs/signature-ml-dsa-65.pem",
+      "ML-DSA"
+     ],
+     [
+      "config/nginx.conf",
+      "TLS"
+     ],
+     [
+      "config/nginx.conf",
+      "X25519"
+     ],
+     [
+      "config/nginx.conf",
+      "X25519MLKEM768"
+     ],
+     [
+      "config/openssl.cnf",
+      "AES"
+     ],
+     [
+      "config/openssl.cnf",
+      "EC"
+     ],
+     [
+      "config/openssl.cnf",
+      "SHA-2"
+     ],
+     [
+      "config/openssl.cnf",
+      "TLS"
+     ],
+     [
+      "config/openssl.cnf",
+      "X25519"
+     ],
+     [
+      "config/openssl.cnf",
+      "X25519MLKEM768"
+     ],
+     [
+      "config/sshd_config",
+      "AES"
+     ],
+     [
+      "config/sshd_config",
+      "Ed25519"
+     ],
+     [
+      "config/sshd_config",
+      "HMAC"
+     ],
+     [
+      "config/sshd_config",
+      "MLKEM768X25519-SSH"
+     ],
+     [
+      "config/sshd_config",
+      "SHA-2"
+     ],
+     [
+      "config/sshd_config",
+      "SSH"
+     ],
+     [
+      "config/sshd_config",
+      "X25519"
+     ],
+     [
+      "go/main.go",
+      "X25519"
+     ],
+     [
+      "python/operations.py",
+      "ML-KEM"
+     ]
+    ]
+   }
+  },
+  {
+   "nom": "CBOMkit-theia",
+   "version": "1.1.2",
+   "statut": "teste",
+   "type": "corpus",
+   "format": "cyclonedx",
+   "fichier": "cbomkit-theia-1.1.2.json",
+   "perimetre": [
+    "certificats et cles",
+    "configuration OpenSSL"
+   ],
+   "perimetre_declare": "Répertoires et images de conteneurs : certificats X.509, clés et secrets, configuration OpenSSL ; pas d'analyse du code source",
+   "environnement": "compilé depuis l'étiquette v1.1.2 (commit dcd95ac) avec Go 1.27.4 ; mode « dir » (le mode « image » exige un démon Docker, non disponible)",
+   "commande": "cbomkit-theia dir corpus",
+   "mesures": {
+    "outil": "CBOMkit-theia",
+    "constats_bruts": 15,
+    "hors_nomenclature": 2,
+    "vrais_positifs": 10,
+    "faux_positifs": 0,
+    "manques": 39,
+    "rappel_global": 0.204,
+    "rappel_perimetre": 0.714,
+    "vp_perimetre": 10,
+    "attendus_perimetre": 14,
+    "precision": 1.0,
+    "parametres": {
+     "exacts": [
+      [
+       "certs/serveur-rsa2048.key",
+       "RSA"
+      ],
+      [
+       "certs/serveur-rsa2048.pem",
+       "RSA"
+      ],
+      [
+       "config/openssl.cnf",
+       "AES"
+      ]
+     ],
+     "errones": [],
+     "absents": [
+      [
+       "certs/client-ecdsa-p256.key",
+       "EC"
+      ],
+      [
+       "certs/client-ecdsa-p256.pem",
+       "EC"
+      ],
+      [
+       "config/openssl.cnf",
+       "EC"
+      ]
+     ]
+    },
+    "detail_vp": [
+     [
+      "certs/client-ecdsa-p256.key",
+      "EC"
+     ],
+     [
+      "certs/client-ecdsa-p256.pem",
+      "EC"
+     ],
+     [
+      "certs/client-ecdsa-p256.pem",
+      "SHA-2"
+     ],
+     [
+      "certs/serveur-rsa2048.key",
+      "RSA"
+     ],
+     [
+      "certs/serveur-rsa2048.pem",
+      "RSA"
+     ],
+     [
+      "certs/serveur-rsa2048.pem",
+      "SHA-2"
+     ],
+     [
+      "config/openssl.cnf",
+      "AES"
+     ],
+     [
+      "config/openssl.cnf",
+      "EC"
+     ],
+     [
+      "config/openssl.cnf",
+      "SHA-2"
+     ],
+     [
+      "config/openssl.cnf",
+      "TLS"
+     ]
+    ],
+    "detail_fp": [],
+    "detail_manques": [
+     [
+      "c/operations.c",
+      "AES"
+     ],
+     [
+      "c/operations.c",
+      "EC"
+     ],
+     [
+      "c/operations.c",
+      "ML-DSA"
+     ],
+     [
+      "c/operations.c",
+      "ML-KEM"
+     ],
+     [
+      "c/operations.c",
+      "RSA"
+     ],
+     [
+      "c/operations.c",
+      "SHA-2"
+     ],
+     [
+      "c/operations.c",
+      "X25519"
+     ],
+     [
+      "certs/signature-ml-dsa-65.key",
+      "ML-DSA"
+     ],
+     [
+      "certs/signature-ml-dsa-65.pem",
+      "ML-DSA"
+     ],
+     [
+      "config/nginx.conf",
+      "TLS"
+     ],
+     [
+      "config/nginx.conf",
+      "X25519"
+     ],
+     [
+      "config/nginx.conf",
+      "X25519MLKEM768"
+     ],
+     [
+      "config/openssl.cnf",
+      "X25519"
+     ],
+     [
+      "config/openssl.cnf",
+      "X25519MLKEM768"
+     ],
+     [
+      "config/sshd_config",
+      "AES"
+     ],
+     [
+      "config/sshd_config",
+      "Ed25519"
+     ],
+     [
+      "config/sshd_config",
+      "HMAC"
+     ],
+     [
+      "config/sshd_config",
+      "MLKEM768X25519-SSH"
+     ],
+     [
+      "config/sshd_config",
+      "SHA-2"
+     ],
+     [
+      "config/sshd_config",
+      "SSH"
+     ],
+     [
+      "config/sshd_config",
+      "X25519"
+     ],
+     [
+      "go/main.go",
+      "AES"
+     ],
+     [
+      "go/main.go",
+      "EC"
+     ],
+     [
+      "go/main.go",
+      "ML-KEM"
+     ],
+     [
+      "go/main.go",
+      "RSA"
+     ],
+     [
+      "go/main.go",
+      "SHA-2"
+     ],
+     [
+      "go/main.go",
+      "X25519"
+     ],
+     [
+      "java/src/main/java/fr/cbom/banc/Operations.java",
+      "AES"
+     ],
+     [
+      "java/src/main/java/fr/cbom/banc/Operations.java",
+      "EC"
+     ],
+     [
+      "java/src/main/java/fr/cbom/banc/Operations.java",
+      "ML-KEM"
+     ],
+     [
+      "java/src/main/java/fr/cbom/banc/Operations.java",
+      "RSA"
+     ],
+     [
+      "java/src/main/java/fr/cbom/banc/Operations.java",
+      "SHA-2"
+     ],
+     [
+      "java/src/main/java/fr/cbom/banc/Operations.java",
+      "X25519"
+     ],
+     [
+      "python/operations.py",
+      "AES"
+     ],
+     [
+      "python/operations.py",
+      "EC"
+     ],
+     [
+      "python/operations.py",
+      "ML-KEM"
+     ],
+     [
+      "python/operations.py",
+      "RSA"
+     ],
+     [
+      "python/operations.py",
+      "SHA-2"
+     ],
+     [
+      "python/operations.py",
+      "X25519"
+     ]
+    ]
+   }
+  },
+  {
+   "nom": "Semgrep (règles communautaires)",
+   "version": "1.188.0",
+   "statut": "teste",
+   "type": "corpus",
+   "format": "semgrep",
+   "fichier": "semgrep-1.188.0-regles-communautaires.json",
+   "perimetre": [
+    "code (Python, Java, Go)",
+    "code C"
+   ],
+   "perimetre_declare": "Moteur générique ; règles communautaires semgrep-rules (commit 8eb1ac1) des dossiers « crypto » pour Python, Java, Go et C, conçues pour signaler des usages faibles, pas pour inventorier",
+   "environnement": "semgrep 1.188.0, --metrics=off, règles locales",
+   "commande": "semgrep scan --metrics=off --config <56 fichiers de règles> corpus",
+   "mesures": {
+    "outil": "Semgrep (règles communautaires)",
+    "constats_bruts": 6,
+    "hors_nomenclature": 1,
+    "vrais_positifs": 5,
+    "faux_positifs": 0,
+    "manques": 44,
+    "rappel_global": 0.102,
+    "rappel_perimetre": 0.2,
+    "vp_perimetre": 5,
+    "attendus_perimetre": 25,
+    "precision": 1.0,
+    "parametres": {
+     "exacts": [
+      [
+       "go/main.go",
+       "RSA"
+      ],
+      [
+       "java/src/main/java/fr/cbom/banc/Operations.java",
+       "RSA"
+      ],
+      [
+       "python/operations.py",
+       "EC"
+      ],
+      [
+       "python/operations.py",
+       "RSA"
+      ]
+     ],
+     "errones": [],
+     "absents": [
+      [
+       "java/src/main/java/fr/cbom/banc/Operations.java",
+       "AES"
+      ]
+     ]
+    },
+    "detail_vp": [
+     [
+      "go/main.go",
+      "RSA"
+     ],
+     [
+      "java/src/main/java/fr/cbom/banc/Operations.java",
+      "AES"
+     ],
+     [
+      "java/src/main/java/fr/cbom/banc/Operations.java",
+      "RSA"
+     ],
+     [
+      "python/operations.py",
+      "EC"
+     ],
+     [
+      "python/operations.py",
+      "RSA"
+     ]
+    ],
+    "detail_fp": [],
+    "detail_manques": [
+     [
+      "c/operations.c",
+      "AES"
+     ],
+     [
+      "c/operations.c",
+      "EC"
+     ],
+     [
+      "c/operations.c",
+      "ML-DSA"
+     ],
+     [
+      "c/operations.c",
+      "ML-KEM"
+     ],
+     [
+      "c/operations.c",
+      "RSA"
+     ],
+     [
+      "c/operations.c",
+      "SHA-2"
+     ],
+     [
+      "c/operations.c",
+      "X25519"
+     ],
+     [
+      "certs/client-ecdsa-p256.key",
+      "EC"
+     ],
+     [
+      "certs/client-ecdsa-p256.pem",
+      "EC"
+     ],
+     [
+      "certs/client-ecdsa-p256.pem",
+      "SHA-2"
+     ],
+     [
+      "certs/serveur-rsa2048.key",
+      "RSA"
+     ],
+     [
+      "certs/serveur-rsa2048.pem",
+      "RSA"
+     ],
+     [
+      "certs/serveur-rsa2048.pem",
+      "SHA-2"
+     ],
+     [
+      "certs/signature-ml-dsa-65.key",
+      "ML-DSA"
+     ],
+     [
+      "certs/signature-ml-dsa-65.pem",
+      "ML-DSA"
+     ],
+     [
+      "config/nginx.conf",
+      "TLS"
+     ],
+     [
+      "config/nginx.conf",
+      "X25519"
+     ],
+     [
+      "config/nginx.conf",
+      "X25519MLKEM768"
+     ],
+     [
+      "config/openssl.cnf",
+      "AES"
+     ],
+     [
+      "config/openssl.cnf",
+      "EC"
+     ],
+     [
+      "config/openssl.cnf",
+      "SHA-2"
+     ],
+     [
+      "config/openssl.cnf",
+      "TLS"
+     ],
+     [
+      "config/openssl.cnf",
+      "X25519"
+     ],
+     [
+      "config/openssl.cnf",
+      "X25519MLKEM768"
+     ],
+     [
+      "config/sshd_config",
+      "AES"
+     ],
+     [
+      "config/sshd_config",
+      "Ed25519"
+     ],
+     [
+      "config/sshd_config",
+      "HMAC"
+     ],
+     [
+      "config/sshd_config",
+      "MLKEM768X25519-SSH"
+     ],
+     [
+      "config/sshd_config",
+      "SHA-2"
+     ],
+     [
+      "config/sshd_config",
+      "SSH"
+     ],
+     [
+      "config/sshd_config",
+      "X25519"
+     ],
+     [
+      "go/main.go",
+      "AES"
+     ],
+     [
+      "go/main.go",
+      "EC"
+     ],
+     [
+      "go/main.go",
+      "ML-KEM"
+     ],
+     [
+      "go/main.go",
+      "SHA-2"
+     ],
+     [
+      "go/main.go",
+      "X25519"
+     ],
+     [
+      "java/src/main/java/fr/cbom/banc/Operations.java",
+      "EC"
+     ],
+     [
+      "java/src/main/java/fr/cbom/banc/Operations.java",
+      "ML-KEM"
+     ],
+     [
+      "java/src/main/java/fr/cbom/banc/Operations.java",
+      "SHA-2"
+     ],
+     [
+      "java/src/main/java/fr/cbom/banc/Operations.java",
+      "X25519"
+     ],
+     [
+      "python/operations.py",
+      "AES"
+     ],
+     [
+      "python/operations.py",
+      "ML-KEM"
+     ],
+     [
+      "python/operations.py",
+      "SHA-2"
+     ],
+     [
+      "python/operations.py",
+      "X25519"
+     ]
+    ]
+   }
+  },
+  {
+   "nom": "CBOMkit (service web)",
+   "statut": "non teste",
+   "type": "corpus",
+   "raison": "Déploiement par Docker ou Podman avec PostgreSQL ; aucun démon de conteneurs n'était accessible dans l'environnement de test. Son moteur d'analyse du code est sonar-cryptography, testé ci-dessus."
+  },
+  {
+   "nom": "CodeQL (requêtes cryptographiques)",
+   "statut": "non teste",
+   "type": "corpus",
+   "raison": "Non exécuté dans cette version du banc : les conditions d'utilisation de CodeQL et la reconstitution des requêtes CBOM publiées en 2023 n'ont pas été vérifiées à la date du test."
+  },
+  {
+   "nom": "testssl.sh",
+   "statut": "non teste",
+   "type": "reseau",
+   "raison": "Non exécuté dans cette version du banc ; le test réseau ne porte que sur pqcscan."
+  },
+  {
+   "nom": "Snyk Labs CBOM Agentic Toolkit",
+   "statut": "non teste",
+   "type": "corpus",
+   "raison": "Outil expérimental qui part d'une image Docker et s'exécute avec un agent de code ; aucun démon Docker n'était accessible."
+  },
+  {
+   "nom": "Outils commerciaux (Keyfactor AgileSec, SandboxAQ AQtive Guard, IBM Guardium Quantum Safe, CryptoNext COMPASS)",
+   "statut": "non teste",
+   "type": "corpus",
+   "raison": "Aucune licence ni version d'évaluation n'a été utilisée. Les éditeurs qui souhaitent être mesurés peuvent exécuter le corpus et publier leurs résultats bruts."
+  }
+ ],
+ "reseau": [
+  {
+   "nom": "pqcscan",
+   "version": "0.8.0",
+   "statut": "teste",
+   "environnement": "binaire officiel x86_64 (musl) ; deux serveurs locaux OpenSSL 3.5.10 s_server en TLS 1.3",
+   "cas": [
+    {
+     "cible": "127.0.0.1:18443",
+     "configuration": "groupes X25519MLKEM768:X25519",
+     "attendu": "post-quantique hybride annoncé",
+     "fichier": "pqcscan-0.8.0-hybride.json",
+     "observe": {
+      "pqc_supported": true,
+      "hybrid_algos": [
+       "X25519MLKEM768"
+      ],
+      "pqc_algos": [],
+      "nonpqc_algos": []
+     },
+     "conforme": true
+    },
+    {
+     "cible": "127.0.0.1:18444",
+     "configuration": "groupe X25519 seul",
+     "attendu": "aucun algorithme post-quantique",
+     "fichier": "pqcscan-0.8.0-classique.json",
+     "observe": {
+      "pqc_supported": false,
+      "hybrid_algos": [],
+      "pqc_algos": [],
+      "nonpqc_algos": []
+     },
+     "conforme": true
+    }
+   ]
+  }
+ ]
+}

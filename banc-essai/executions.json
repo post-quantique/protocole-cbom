@@ -1,0 +1,102 @@
+{
+ "date": "2026-12-06",
+ "environnement": "Ubuntu 24.04, x86_64 ; exécution locale, sans accès réseau aux cibles ; aucune donnée envoyée à un tiers",
+ "outils": [
+  {
+   "nom": "sonar-cryptography",
+   "version": "1.6.1",
+   "statut": "teste",
+   "type": "corpus",
+   "format": "cyclonedx",
+   "fichier": "sonar-cryptography-1.6.1.json",
+   "perimetre": [
+    "code (Python, Java, Go)"
+   ],
+   "perimetre_declare": "Code source Java (JCA, BouncyCastle), Python (pyca/cryptography), Go (bibliothèque standard) ; C non pris en charge",
+   "environnement": "SonarQube Community Build 26.12.0.136340, sonar-scanner 8.5.0.16571, JDK 21 (analyse) et JDK 25 (classes Java compilées), règle « Cryptographic Inventory (CBOM) » activée dans un profil dédié",
+   "commande": "sonar-scanner -Dsonar.sources=python,java/src/main/java,go,c -Dsonar.java.binaries=classes"
+  },
+  {
+   "nom": "CBOMkit-theia",
+   "version": "1.1.2",
+   "statut": "teste",
+   "type": "corpus",
+   "format": "cyclonedx",
+   "fichier": "cbomkit-theia-1.1.2.json",
+   "perimetre": [
+    "certificats et cles",
+    "configuration OpenSSL"
+   ],
+   "perimetre_declare": "Répertoires et images de conteneurs : certificats X.509, clés et secrets, configuration OpenSSL ; pas d'analyse du code source",
+   "environnement": "compilé depuis l'étiquette v1.1.2 (commit dcd95ac) avec Go 1.27.4 ; mode « dir » (le mode « image » exige un démon Docker, non disponible)",
+   "commande": "cbomkit-theia dir corpus"
+  },
+  {
+   "nom": "Semgrep (règles communautaires)",
+   "version": "1.188.0",
+   "statut": "teste",
+   "type": "corpus",
+   "format": "semgrep",
+   "fichier": "semgrep-1.188.0-regles-communautaires.json",
+   "perimetre": [
+    "code (Python, Java, Go)",
+    "code C"
+   ],
+   "perimetre_declare": "Moteur générique ; règles communautaires semgrep-rules (commit 8eb1ac1) des dossiers « crypto » pour Python, Java, Go et C, conçues pour signaler des usages faibles, pas pour inventorier",
+   "environnement": "semgrep 1.188.0, --metrics=off, règles locales",
+   "commande": "semgrep scan --metrics=off --config <56 fichiers de règles> corpus"
+  },
+  {
+   "nom": "CBOMkit (service web)",
+   "statut": "non teste",
+   "type": "corpus",
+   "raison": "Déploiement par Docker ou Podman avec PostgreSQL ; aucun démon de conteneurs n'était accessible dans l'environnement de test. Son moteur d'analyse du code est sonar-cryptography, testé ci-dessus."
+  },
+  {
+   "nom": "CodeQL (requêtes cryptographiques)",
+   "statut": "non teste",
+   "type": "corpus",
+   "raison": "Non exécuté dans cette version du banc : les conditions d'utilisation de CodeQL et la reconstitution des requêtes CBOM publiées en 2023 n'ont pas été vérifiées à la date du test."
+  },
+  {
+   "nom": "testssl.sh",
+   "statut": "non teste",
+   "type": "reseau",
+   "raison": "Non exécuté dans cette version du banc ; le test réseau ne porte que sur pqcscan."
+  },
+  {
+   "nom": "Snyk Labs CBOM Agentic Toolkit",
+   "statut": "non teste",
+   "type": "corpus",
+   "raison": "Outil expérimental qui part d'une image Docker et s'exécute avec un agent de code ; aucun démon Docker n'était accessible."
+  },
+  {
+   "nom": "Outils commerciaux (Keyfactor AgileSec, SandboxAQ AQtive Guard, IBM Guardium Quantum Safe, CryptoNext COMPASS)",
+   "statut": "non teste",
+   "type": "corpus",
+   "raison": "Aucune licence ni version d'évaluation n'a été utilisée. Les éditeurs qui souhaitent être mesurés peuvent exécuter le corpus et publier leurs résultats bruts."
+  }
+ ],
+ "reseau": [
+  {
+   "nom": "pqcscan",
+   "version": "0.8.0",
+   "statut": "teste",
+   "environnement": "binaire officiel x86_64 (musl) ; deux serveurs locaux OpenSSL 3.5.10 s_server en TLS 1.3",
+   "cas": [
+    {
+     "cible": "127.0.0.1:18443",
+     "configuration": "groupes X25519MLKEM768:X25519",
+     "attendu": "post-quantique hybride annoncé",
+     "fichier": "pqcscan-0.8.0-hybride.json"
+    },
+    {
+     "cible": "127.0.0.1:18444",
+     "configuration": "groupe X25519 seul",
+     "attendu": "aucun algorithme post-quantique",
+     "fichier": "pqcscan-0.8.0-classique.json"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,880 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:3f6c2b1e-8a4d-4c1f-9b7e-2d5a6c8e9f10",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-05T16:00:00Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "bom-ref": "tool:pqcscan",
+          "name": "pqcscan",
+          "version": "0.8.0"
+        },
+        {
+          "type": "application",
+          "bom-ref": "tool:openssl",
+          "name": "openssl",
+          "version": "3.5"
+        },
+        {
+          "type": "application",
+          "bom-ref": "tool:normaliser",
+          "name": "normaliser.py (script de l'équipe d'inventaire)",
+          "version": "1.0"
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "Équipe inventaire d'Exemple SA (fictive)"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "app:portail-client",
+      "name": "Portail client et ligne 3 (exemple)",
+      "version": "2026.12"
+    },
+    "properties": [
+      {
+        "name": "cbomfr:perimetre",
+        "value": "PER-2026-001"
+      },
+      {
+        "name": "cbomfr:protocole",
+        "value": "cbom.fr v0.1"
+      },
+      {
+        "name": "cbomfr:exemple",
+        "value": "Données fictives : Exemple SA n'existe pas."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls13@portail.example.fr:443",
+      "name": "TLSv1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/aes-256-gcm",
+                "crypto/algorithm/sha-384",
+                "crypto/algorithm/x25519mlkem768",
+                "crypto/algorithm/rsassa-pss-2048"
+              ],
+              "identifiers": [
+                "0x13",
+                "0x02"
+              ]
+            }
+          ],
+          "cryptoRefArray": [
+            "crypto/certificate/portail.example.fr",
+            "crypto/key/portail-rsa-2048-pub"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "portail.example.fr:443",
+            "additionalContext": "Groupe négocié lu dans le ServerHello : X25519MLKEM768 (0x11EC)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cbomfr:evidence:id",
+          "value": "EV-0007"
+        },
+        {
+          "name": "cbomfr:evidence:sha256",
+          "value": "41722fb57fba6f850cb983121f0e60b78ae57d50b1265510a3c7b75d83db8af2"
+        },
+        {
+          "name": "cbomfr:evidence:method",
+          "value": "pqcscan 0.8.0 tls-scan ; openssl s_client (OpenSSL 3.5) -groups X25519MLKEM768"
+        },
+        {
+          "name": "cbomfr:collectedAt",
+          "value": "2026-12-05T14:02:11Z"
+        },
+        {
+          "name": "cbomfr:source",
+          "value": "tls"
+        },
+        {
+          "name": "cbomfr:mode",
+          "value": "actif"
+        },
+        {
+          "name": "cbomfr:classification:kex",
+          "value": "HYB"
+        },
+        {
+          "name": "cbomfr:classification:auth",
+          "value": "QV"
+        },
+        {
+          "name": "cbomfr:service",
+          "value": "Portail client"
+        },
+        {
+          "name": "cbomfr:owner",
+          "value": "DSI, équipe Web"
+        },
+        {
+          "name": "cbomfr:exposure",
+          "value": "internet"
+        },
+        {
+          "name": "cbomfr:dataLifetimeYears",
+          "value": "10"
+        },
+        {
+          "name": "cbomfr:migrationYears",
+          "value": "1"
+        },
+        {
+          "name": "cbomfr:priority",
+          "value": "P2"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519mlkem768",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "combiner",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "cryptoFunctions": [
+            "keygen",
+            "encapsulate",
+            "decapsulate"
+          ],
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "cbomfr:classification",
+          "value": "HYB"
+        },
+        {
+          "name": "cbomfr:reference",
+          "value": "RFC 10024, groupe TLS 0x11EC"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ml-kem-768",
+      "name": "ML-KEM-768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "cryptoFunctions": [
+            "keygen",
+            "encapsulate",
+            "decapsulate"
+          ],
+          "nistQuantumSecurityLevel": 3
+        },
+        "oid": "2.16.840.1.101.3.4.4.2"
+      },
+      "properties": [
+        {
+          "name": "cbomfr:classification",
+          "value": "PQC"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "cryptoFunctions": [
+            "keygen",
+            "keyderive"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0,
+          "curve": "Curve25519"
+        },
+        "oid": "1.3.101.110"
+      },
+      "properties": [
+        {
+          "name": "cbomfr:classification",
+          "value": "QV"
+        },
+        {
+          "name": "cbomfr:flags",
+          "value": "C256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-256-gcm",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "parameterSetIdentifier": "256",
+          "mode": "gcm",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.1.46"
+      },
+      "properties": [
+        {
+          "name": "cbomfr:classification",
+          "value": "SYM"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-384",
+      "name": "SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "384",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 4
+        },
+        "oid": "2.16.840.1.101.3.4.2.2"
+      },
+      "properties": [
+        {
+          "name": "cbomfr:classification",
+          "value": "SYM"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsassa-pss-2048",
+      "name": "RSASSA-PSS-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048",
+          "padding": "other",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.10"
+      },
+      "properties": [
+        {
+          "name": "cbomfr:classification",
+          "value": "QV"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha256-rsa",
+      "name": "sha256WithRSAEncryption",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "padding": "pkcs1v15",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64",
+          "cryptoFunctions": [
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "properties": [
+        {
+          "name": "cbomfr:classification",
+          "value": "QV"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/portail.example.fr",
+      "name": "portail.example.fr",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=portail.example.fr",
+          "issuerName": "CN=Exemple AC Serveurs 1, O=Exemple SA, C=FR",
+          "notValidBefore": "2026-09-15T00:00:00Z",
+          "notValidAfter": "2027-03-14T23:59:59Z",
+          "signatureAlgorithmRef": "crypto/algorithm/sha256-rsa",
+          "subjectPublicKeyRef": "crypto/key/portail-rsa-2048-pub",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "portail.example.fr:443",
+            "additionalContext": "Certificat feuille présenté dans la poignée de main"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cbomfr:evidence:id",
+          "value": "EV-0008"
+        },
+        {
+          "name": "cbomfr:evidence:sha256",
+          "value": "ca52dd03b513ab7a10362cf77c05257b2820075f9a4975143db4b47e72fc8737"
+        },
+        {
+          "name": "cbomfr:evidence:method",
+          "value": "openssl s_client -showcerts (OpenSSL 3.5) ; openssl x509 -noout -text"
+        },
+        {
+          "name": "cbomfr:collectedAt",
+          "value": "2026-12-05T14:02:13Z"
+        },
+        {
+          "name": "cbomfr:source",
+          "value": "tls"
+        },
+        {
+          "name": "cbomfr:mode",
+          "value": "actif"
+        },
+        {
+          "name": "cbomfr:classification",
+          "value": "QV"
+        },
+        {
+          "name": "cbomfr:service",
+          "value": "Portail client"
+        },
+        {
+          "name": "cbomfr:priority",
+          "value": "P2"
+        },
+        {
+          "name": "cbomfr:fingerprint:sha256",
+          "value": "7ffd032fa4f8105df656433c0b6afa53355eb8a939ea2734b359b9c4d16068da"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/portail-rsa-2048-pub",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "state": "active",
+          "size": 2048,
+          "algorithmRef": "crypto/algorithm/rsassa-pss-2048",
+          "creationDate": "2026-09-15T00:00:00Z",
+          "expirationDate": "2027-03-14T23:59:59Z"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "portail.example.fr:443",
+            "additionalContext": "Clé publique du certificat feuille"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cbomfr:evidence:id",
+          "value": "EV-0008"
+        },
+        {
+          "name": "cbomfr:evidence:sha256",
+          "value": "ca52dd03b513ab7a10362cf77c05257b2820075f9a4975143db4b47e72fc8737"
+        },
+        {
+          "name": "cbomfr:evidence:method",
+          "value": "openssl x509 -noout -pubkey | openssl pkey -pubin -text"
+        },
+        {
+          "name": "cbomfr:collectedAt",
+          "value": "2026-12-05T14:02:13Z"
+        },
+        {
+          "name": "cbomfr:source",
+          "value": "tls"
+        },
+        {
+          "name": "cbomfr:mode",
+          "value": "actif"
+        },
+        {
+          "name": "cbomfr:classification",
+          "value": "QV"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/portail-rsa-2048-priv",
+      "name": "RSA-2048 (clé privée)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "id": "srv-web-01:/etc/nginx/tls/portail.key",
+          "state": "active",
+          "size": 2048,
+          "algorithmRef": "crypto/algorithm/rsassa-pss-2048",
+          "format": "PEM",
+          "securedBy": {
+            "mechanism": "Software"
+          }
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "srv-web-01:/etc/nginx/tls/portail.key",
+            "additionalContext": "Clé privée présente sur disque (valeur non lue)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cbomfr:evidence:id",
+          "value": "EV-0014"
+        },
+        {
+          "name": "cbomfr:evidence:sha256",
+          "value": "b5a860e2b962049ac74ba880fae8512b0cde74801afea2b75d419cc9a09d1094"
+        },
+        {
+          "name": "cbomfr:evidence:method",
+          "value": "nginx -T (lecture de la directive ssl_certificate_key) ; stat"
+        },
+        {
+          "name": "cbomfr:collectedAt",
+          "value": "2026-12-05T15:10:40Z"
+        },
+        {
+          "name": "cbomfr:source",
+          "value": "config"
+        },
+        {
+          "name": "cbomfr:mode",
+          "value": "statique"
+        },
+        {
+          "name": "cbomfr:classification",
+          "value": "QV"
+        },
+        {
+          "name": "cbomfr:updatable",
+          "value": "oui"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ml-dsa-65",
+      "name": "ML-DSA-65",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "65",
+          "executionEnvironment": "hardware",
+          "implementationPlatform": "other",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3
+        },
+        "oid": "2.16.840.1.101.3.4.3.18"
+      },
+      "properties": [
+        {
+          "name": "cbomfr:classification",
+          "value": "PQC"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/codesign-ml-dsa-65",
+      "name": "ML-DSA-65 (signature de code)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "id": "hsm-01/p2/codesign-mldsa65-pilote",
+          "state": "active",
+          "algorithmRef": "crypto/algorithm/ml-dsa-65",
+          "creationDate": "2026-11-20T10:00:00Z",
+          "activationDate": "2026-11-20T10:00:00Z",
+          "expirationDate": "2028-11-20T00:00:00Z",
+          "securedBy": {
+            "mechanism": "HSM"
+          }
+        },
+        "oid": "2.16.840.1.101.3.4.3.18"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "hsm-01, partition 2, libellé codesign-mldsa65-pilote",
+            "additionalContext": "Objet clé privée ML-DSA-65, non extractible"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cbomfr:evidence:id",
+          "value": "EV-0031"
+        },
+        {
+          "name": "cbomfr:evidence:sha256",
+          "value": "fa8f7bd869d7fb863caef2ed542853410ec9665fc77ad498efbbd1a19d712fcd"
+        },
+        {
+          "name": "cbomfr:evidence:method",
+          "value": "pkcs11-tool --list-objects (module du HSM)"
+        },
+        {
+          "name": "cbomfr:collectedAt",
+          "value": "2026-12-04T10:21:00Z"
+        },
+        {
+          "name": "cbomfr:source",
+          "value": "kms-hsm"
+        },
+        {
+          "name": "cbomfr:mode",
+          "value": "actif"
+        },
+        {
+          "name": "cbomfr:classification",
+          "value": "PQC"
+        },
+        {
+          "name": "cbomfr:service",
+          "value": "Signature de code (pilote)"
+        },
+        {
+          "name": "cbomfr:priority",
+          "value": "P4"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p256-sha256",
+      "name": "ECDSA-P256-SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "executionEnvironment": "hardware",
+          "implementationPlatform": "armv7-m",
+          "cryptoFunctions": [
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0,
+          "curve": "secp256r1"
+        },
+        "oid": "1.2.840.10045.4.3.2"
+      },
+      "properties": [
+        {
+          "name": "cbomfr:classification",
+          "value": "QV"
+        },
+        {
+          "name": "cbomfr:flags",
+          "value": "C256 NON-MAJ"
+        }
+      ]
+    },
+    {
+      "type": "firmware",
+      "bom-ref": "fw:automate-l3@4.2.1",
+      "name": "Firmware automate ligne 3",
+      "version": "4.2.1",
+      "supplier": {
+        "name": "Fabricant d'automates (exemple)"
+      },
+      "properties": [
+        {
+          "name": "cbomfr:service",
+          "value": "Ligne de production 3"
+        },
+        {
+          "name": "cbomfr:exposure",
+          "value": "isolé"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/signature/fw-automate-l3-4.2.1",
+      "name": "Signature du firmware 4.2.1",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "signature",
+          "algorithmRef": "crypto/algorithm/ecdsa-p256-sha256",
+          "size": 512,
+          "format": "raw (r||s)"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "automate-l3_4.2.1.bin, manifeste, décalage 0x200",
+            "additionalContext": "Signature ECDSA P-256 / SHA-256 vérifiée au démarrage par une clé gravée en OTP"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cbomfr:evidence:id",
+          "value": "EV-0042"
+        },
+        {
+          "name": "cbomfr:evidence:sha256",
+          "value": "4819a2cb4212920ed10d6850bfea54504b318b3555866026355932cd7de3326d"
+        },
+        {
+          "name": "cbomfr:evidence:method",
+          "value": "Analyse du paquet de mise à jour automate-l3_4.2.1.bin (manifeste de signature)"
+        },
+        {
+          "name": "cbomfr:collectedAt",
+          "value": "2026-12-03T09:40:00Z"
+        },
+        {
+          "name": "cbomfr:source",
+          "value": "firmware"
+        },
+        {
+          "name": "cbomfr:mode",
+          "value": "statique"
+        },
+        {
+          "name": "cbomfr:classification",
+          "value": "QV"
+        },
+        {
+          "name": "cbomfr:flags",
+          "value": "C256 NON-MAJ"
+        },
+        {
+          "name": "cbomfr:dataLifetimeYears",
+          "value": "20"
+        },
+        {
+          "name": "cbomfr:migrationYears",
+          "value": "4"
+        },
+        {
+          "name": "cbomfr:updatable",
+          "value": "non"
+        },
+        {
+          "name": "cbomfr:priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/fw-verif-p256-otp",
+      "name": "Clé de vérification du démarrage sécurisé (P-256)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "state": "active",
+          "size": 256,
+          "algorithmRef": "crypto/algorithm/ecdsa-p256-sha256",
+          "securedBy": {
+            "mechanism": "OTP (fusibles)"
+          }
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "automate-l3, mémoire OTP (déclaration du fabricant)",
+            "additionalContext": "Clé publique de vérification gravée en OTP : non remplaçable sur site"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cbomfr:evidence:id",
+          "value": "EV-0043"
+        },
+        {
+          "name": "cbomfr:evidence:sha256",
+          "value": "0e28da9355648b4cd9f62260964387ba40ec013038c1d765bd501098bae2a8fc"
+        },
+        {
+          "name": "cbomfr:evidence:method",
+          "value": "Documentation du démarrage sécurisé et questionnaire fournisseur (Q14 à Q17)"
+        },
+        {
+          "name": "cbomfr:collectedAt",
+          "value": "2026-12-03T11:05:00Z"
+        },
+        {
+          "name": "cbomfr:source",
+          "value": "fournisseur"
+        },
+        {
+          "name": "cbomfr:mode",
+          "value": "déclaratif"
+        },
+        {
+          "name": "cbomfr:classification",
+          "value": "QV"
+        },
+        {
+          "name": "cbomfr:flags",
+          "value": "C256 NON-MAJ"
+        },
+        {
+          "name": "cbomfr:updatable",
+          "value": "non"
+        },
+        {
+          "name": "cbomfr:priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib:openssl@3.5",
+      "name": "openssl",
+      "version": "3.5",
+      "purl": "pkg:generic/openssl@3.5"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app:portail-client",
+      "dependsOn": [
+        "lib:openssl@3.5",
+        "crypto/protocol/tls13@portail.example.fr:443"
+      ]
+    },
+    {
+      "ref": "lib:openssl@3.5",
+      "provides": [
+        "crypto/algorithm/x25519mlkem768",
+        "crypto/algorithm/ml-kem-768",
+        "crypto/algorithm/x25519",
+        "crypto/algorithm/aes-256-gcm",
+        "crypto/algorithm/sha-384",
+        "crypto/algorithm/rsassa-pss-2048"
+      ]
+    },
+    {
+      "ref": "crypto/algorithm/x25519mlkem768",
+      "dependsOn": [
+        "crypto/algorithm/ml-kem-768",
+        "crypto/algorithm/x25519"
+      ]
+    },
+    {
+      "ref": "fw:automate-l3@4.2.1",
+      "dependsOn": [
+        "crypto/signature/fw-automate-l3-4.2.1"
+      ]
+    },
+    {
+      "ref": "crypto/signature/fw-automate-l3-4.2.1",
+      "dependsOn": [
+        "crypto/algorithm/ecdsa-p256-sha256",
+        "crypto/key/fw-verif-p256-otp"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "complete",
+      "assemblies": [
+        "crypto/protocol/tls13@portail.example.fr:443"
+      ]
+    },
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "fw:automate-l3@4.2.1"
+      ]
+    }
+  ]
+}

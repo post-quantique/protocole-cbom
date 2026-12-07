@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "Tls": {
+        "targetspec": {
+          "host": "127.0.0.1",
+          "port": 18443
+        },
+        "addr": "127.0.0.1:18443",
+        "error": null,
+        "pqc_supported": true,
+        "pqc_algos": [],
+        "hybrid_algos": [
+          "X25519MLKEM768"
+        ],
+        "nonpqc_algos": []
+      }
+    }
+  ],
+  "start_time": "2026-12-06T17:15:17.254889140Z",
+  "end_time": "2026-12-06T17:15:17.256194929Z",
+  "version": "0.8.0",
+  "scan_type": "Tls"
+}

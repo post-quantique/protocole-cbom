@@ -1,0 +1,5 @@
+# Corpus cbom.fr v0.1 : serveur SSH avec échange de clés hybride ML-KEM (OpenSSH 10).
+HostKey /etc/ssh/ssh_host_ed25519_key
+KexAlgorithms mlkem768x25519-sha256,curve25519-sha256
+Ciphers aes256-gcm@openssh.com
+MACs hmac-sha2-256-etm@openssh.com

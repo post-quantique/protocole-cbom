@@ -1,0 +1,835 @@
+{
+  "bomFormat" : "CycloneDX",
+  "specVersion" : "1.6",
+  "serialNumber" : "urn:uuid:9cb2a403-bcb1-4758-ba07-f112b863ac96",
+  "version" : 1,
+  "metadata" : {
+    "timestamp" : "2026-12-06T17:17:00Z",
+    "tools" : {
+      "services" : [
+        {
+          "provider" : {
+            "name" : "IBM"
+          },
+          "name" : "Sonar Cryptography Plugin",
+          "version" : "1.6.1"
+        }
+      ]
+    }
+  },
+  "components" : [
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "195514cd-1a1f-4f9d-920e-97c4851865d9",
+      "name" : "AES-256-GCM",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "python/operations.py",
+            "line" : 29,
+            "offset" : 10,
+            "additionalContext" : "generate_key"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "ae",
+          "parameterSetIdentifier" : "256",
+          "mode" : "gcm",
+          "cryptoFunctions" : [
+            "encrypt",
+            "keygen"
+          ]
+        },
+        "oid" : "2.16.840.1.101.3.4.1.46"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "a26bd3fd-6d0b-417a-b5d6-2f39f6e110b1",
+      "name" : "key@a26bd3fd-6d0b-417a-b5d6-2f39f6e110b1",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 65,
+            "offset" : 31,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "e2c67c22-f957-4e5c-bd1e-4a7fad740605",
+      "name" : "private-key@e2c67c22-f957-4e5c-bd1e-4a7fad740605",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "python/operations.py",
+            "line" : 12,
+            "offset" : 10,
+            "additionalContext" : "generate_private_key"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "private-key",
+          "size" : 2048
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "e4dc22f0-56fe-4e76-9ea1-a6ec080bbeda",
+      "name" : "ECDSA-SHA-256",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 33,
+            "offset" : 22,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;)Ljava/security/Signature;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "signature",
+          "cryptoFunctions" : [
+            "sign"
+          ]
+        },
+        "oid" : "1.2.840.10045.4.3.2"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "7d77fb79-9207-471b-8cb7-e68752271c96",
+      "name" : "RSA-PSS",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "python/operations.py",
+            "line" : 13,
+            "offset" : 29,
+            "additionalContext" : "PSS"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "signature",
+          "parameterSetIdentifier" : "2048",
+          "cryptoFunctions" : [
+            "keygen",
+            "sign"
+          ]
+        },
+        "oid" : "1.2.840.113549.1.1.10"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "0a71007a-8453-4f2e-96ab-1f99bf4b3d6e",
+      "name" : "AES-GCM",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "go/main.go",
+            "line" : 53,
+            "offset" : 14,
+            "additionalContext" : "NewCipher"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "ae",
+          "parameterSetIdentifier" : "128",
+          "mode" : "gcm"
+        },
+        "oid" : "2.16.840.1.101.3.4.1"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "3ba37939-70e5-4cba-888b-84590985972e",
+      "name" : "RSA-2048",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 20,
+            "offset" : 31,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "go/main.go",
+            "line" : 19,
+            "offset" : 13,
+            "additionalContext" : "GenerateKey"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "pke",
+          "parameterSetIdentifier" : "2048",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        },
+        "oid" : "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "7e8f980f-9783-40ec-98d6-e68f61d94e43",
+      "name" : "AES-128-GCM",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 55,
+            "offset" : 19,
+            "additionalContext" : "javax.crypto.Cipher#getInstance(Ljava/lang/String;)Ljavax/crypto/Cipher;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "ae",
+          "parameterSetIdentifier" : "128",
+          "mode" : "gcm",
+          "cryptoFunctions" : [
+            "encrypt"
+          ]
+        },
+        "oid" : "2.16.840.1.101.3.4.1"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "296a9e52-d50e-454e-a6a7-5b698f04803c",
+      "name" : "private-key@296a9e52-d50e-454e-a6a7-5b698f04803c",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "python/operations.py",
+            "line" : 18,
+            "offset" : 10,
+            "additionalContext" : "generate_private_key"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "private-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "5af6dc9d-1e48-4e20-815c-76ad7915c643",
+      "name" : "key@5af6dc9d-1e48-4e20-815c-76ad7915c643",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 30,
+            "offset" : 31,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "5ff527fd-2111-4ea3-a0d5-c28edf455ecf",
+      "name" : "ECDSA-secp256r1-SHA-256",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "python/operations.py",
+            "line" : 19,
+            "offset" : 11,
+            "additionalContext" : "sign"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "signature",
+          "curve" : "secp256r1",
+          "cryptoFunctions" : [
+            "keygen",
+            "sign"
+          ]
+        },
+        "oid" : "1.2.840.10045.4.3.2"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "5b369f71-040a-48e0-9b68-03bc2acd3717",
+      "name" : "x25519",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 40,
+            "offset" : 31,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 43,
+            "offset" : 26,
+            "additionalContext" : "javax.crypto.KeyAgreement#getInstance(Ljava/lang/String;)Ljavax/crypto/KeyAgreement;"
+          },
+          {
+            "location" : "python/operations.py",
+            "line" : 23,
+            "offset" : 8,
+            "additionalContext" : "generate"
+          },
+          {
+            "location" : "python/operations.py",
+            "line" : 24,
+            "offset" : 8,
+            "additionalContext" : "generate"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "key-agree",
+          "curve" : "Curve25519",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        },
+        "oid" : "1.3.101.110"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "e736c87c-2cbe-48ff-8776-7cf7fd77130c",
+      "name" : "RSA-PKCS1-1.5-SHA-256",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 23,
+            "offset" : 22,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;)Ljava/security/Signature;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "signature",
+          "parameterSetIdentifier" : "2048",
+          "cryptoFunctions" : [
+            "sign"
+          ]
+        },
+        "oid" : "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "21767370-edf2-474f-9431-b7c807a248c7",
+      "name" : "EC",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 30,
+            "offset" : 31,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "pke",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "d72e1a77-2b8b-4330-a7c3-cbaade3b9cea",
+      "name" : "MGF1",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "python/operations.py",
+            "line" : 13,
+            "offset" : 45,
+            "additionalContext" : "MGF1"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "other"
+        },
+        "oid" : "1.2.840.113549.1.1.8"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "ff237df0-18ea-41e2-9c2a-4c05eeb418a0",
+      "name" : "iv@ff237df0-18ea-41e2-9c2a-4c05eeb418a0",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 56,
+            "offset" : 45,
+            "additionalContext" : "javax.crypto.spec.GCMParameterSpec#<init>(I[B)V"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "initialization-vector",
+          "size" : 96
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "9c0a02b6-5654-4385-9526-1a528c9d3998",
+      "name" : "secret-key@9c0a02b6-5654-4385-9526-1a528c9d3998",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "python/operations.py",
+            "line" : 29,
+            "offset" : 10,
+            "additionalContext" : "generate_key"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "fe9b143e-cc7d-4d76-8840-0e2b24c42205",
+      "name" : "key@fe9b143e-cc7d-4d76-8840-0e2b24c42205",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 40,
+            "offset" : 31,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "e85de7db-0502-4762-8396-5c75a612d6a9",
+      "name" : "secret-key@e85de7db-0502-4762-8396-5c75a612d6a9",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 50,
+            "offset" : 26,
+            "additionalContext" : "javax.crypto.KeyGenerator#getInstance(Ljava/lang/String;)Ljavax/crypto/KeyGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key",
+          "size" : 256
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "836ca7cd-544f-41ac-a198-1315889929dc",
+      "name" : "key@836ca7cd-544f-41ac-a198-1315889929dc",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 20,
+            "offset" : 31,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key",
+          "size" : 2048
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "0b469136-2ff1-46f5-9e5b-a6f9f88105ac",
+      "name" : "NATIVEPRNG",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "go/main.go",
+            "line" : 28,
+            "offset" : 48
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "drbg"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "ebd5b215-cd70-4a1d-a2c0-3bf9951d9f76",
+      "name" : "AES-256",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 50,
+            "offset" : 26,
+            "additionalContext" : "javax.crypto.KeyGenerator#getInstance(Ljava/lang/String;)Ljavax/crypto/KeyGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "block-cipher",
+          "parameterSetIdentifier" : "256",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        },
+        "oid" : "2.16.840.1.101.3.4.1"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "6a93093b-46fb-49c5-b43b-eff0d6f62625",
+      "name" : "key@6a93093b-46fb-49c5-b43b-eff0d6f62625",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 30,
+            "offset" : 31,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "2ba678f6-628c-4264-9f79-875e09a5f901",
+      "name" : "ML-KEM-768",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 65,
+            "offset" : 31,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "go/main.go",
+            "line" : 69,
+            "offset" : 12,
+            "additionalContext" : "GenerateKey768"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "kem",
+          "parameterSetIdentifier" : "768",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        },
+        "oid" : "2.16.840.1.101.3.4.4.2"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "8262831b-af23-4fbe-9be3-9ddadad6aba1",
+      "name" : "SHA-256",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 23,
+            "offset" : 22,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 33,
+            "offset" : 22,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 61,
+            "offset" : 15,
+            "additionalContext" : "java.security.MessageDigest#getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;"
+          },
+          {
+            "location" : "python/operations.py",
+            "line" : 14,
+            "offset" : 20,
+            "additionalContext" : "SHA256"
+          },
+          {
+            "location" : "python/operations.py",
+            "line" : 13,
+            "offset" : 58,
+            "additionalContext" : "SHA256"
+          },
+          {
+            "location" : "python/operations.py",
+            "line" : 19,
+            "offset" : 38,
+            "additionalContext" : "SHA256"
+          },
+          {
+            "location" : "go/main.go",
+            "line" : 23,
+            "offset" : 6,
+            "additionalContext" : "Sum256"
+          },
+          {
+            "location" : "go/main.go",
+            "line" : 32,
+            "offset" : 6,
+            "additionalContext" : "Sum256"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "hash",
+          "parameterSetIdentifier" : "256",
+          "cryptoFunctions" : [
+            "digest"
+          ]
+        },
+        "oid" : "2.16.840.1.101.3.4.2.1"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "06e292b9-f18b-478d-8177-98337be9113d",
+      "name" : "EC-secp256r1",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "java/src/main/java/fr/cbom/banc/Operations.java",
+            "line" : 31,
+            "offset" : 27,
+            "additionalContext" : "java.security.spec.ECGenParameterSpec#<init>(Ljava/lang/String;)V"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "pke",
+          "curve" : "secp256r1",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        },
+        "oid" : "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "74c37809-3e23-4370-83cb-4e240b218290",
+      "name" : "ECDSA-secp256r1",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "go/main.go",
+            "line" : 28,
+            "offset" : 13,
+            "additionalContext" : "GenerateKey"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "signature",
+          "curve" : "secp256r1"
+        }
+      }
+    }
+  ],
+  "dependencies" : [
+    {
+      "ref" : "fe9b143e-cc7d-4d76-8840-0e2b24c42205",
+      "dependsOn" : [
+        "5b369f71-040a-48e0-9b68-03bc2acd3717"
+      ]
+    },
+    {
+      "ref" : "e85de7db-0502-4762-8396-5c75a612d6a9",
+      "dependsOn" : [
+        "ebd5b215-cd70-4a1d-a2c0-3bf9951d9f76"
+      ]
+    },
+    {
+      "ref" : "74c37809-3e23-4370-83cb-4e240b218290",
+      "dependsOn" : [
+        "0b469136-2ff1-46f5-9e5b-a6f9f88105ac"
+      ]
+    },
+    {
+      "ref" : "7e8f980f-9783-40ec-98d6-e68f61d94e43",
+      "dependsOn" : [
+        "ff237df0-18ea-41e2-9c2a-4c05eeb418a0"
+      ]
+    },
+    {
+      "ref" : "5ff527fd-2111-4ea3-a0d5-c28edf455ecf",
+      "dependsOn" : [
+        "8262831b-af23-4fbe-9be3-9ddadad6aba1"
+      ]
+    },
+    {
+      "ref" : "9c0a02b6-5654-4385-9526-1a528c9d3998",
+      "dependsOn" : [
+        "195514cd-1a1f-4f9d-920e-97c4851865d9"
+      ]
+    },
+    {
+      "ref" : "5af6dc9d-1e48-4e20-815c-76ad7915c643",
+      "dependsOn" : [
+        "21767370-edf2-474f-9431-b7c807a248c7"
+      ]
+    },
+    {
+      "ref" : "e4dc22f0-56fe-4e76-9ea1-a6ec080bbeda",
+      "dependsOn" : [
+        "8262831b-af23-4fbe-9be3-9ddadad6aba1"
+      ]
+    },
+    {
+      "ref" : "296a9e52-d50e-454e-a6a7-5b698f04803c",
+      "dependsOn" : [
+        "5ff527fd-2111-4ea3-a0d5-c28edf455ecf"
+      ]
+    },
+    {
+      "ref" : "836ca7cd-544f-41ac-a198-1315889929dc",
+      "dependsOn" : [
+        "3ba37939-70e5-4cba-888b-84590985972e"
+      ]
+    },
+    {
+      "ref" : "e2c67c22-f957-4e5c-bd1e-4a7fad740605",
+      "dependsOn" : [
+        "7d77fb79-9207-471b-8cb7-e68752271c96"
+      ]
+    },
+    {
+      "ref" : "d72e1a77-2b8b-4330-a7c3-cbaade3b9cea",
+      "dependsOn" : [
+        "8262831b-af23-4fbe-9be3-9ddadad6aba1"
+      ]
+    },
+    {
+      "ref" : "7d77fb79-9207-471b-8cb7-e68752271c96",
+      "dependsOn" : [
+        "8262831b-af23-4fbe-9be3-9ddadad6aba1",
+        "d72e1a77-2b8b-4330-a7c3-cbaade3b9cea"
+      ]
+    },
+    {
+      "ref" : "6a93093b-46fb-49c5-b43b-eff0d6f62625",
+      "dependsOn" : [
+        "06e292b9-f18b-478d-8177-98337be9113d"
+      ]
+    },
+    {
+      "ref" : "e736c87c-2cbe-48ff-8776-7cf7fd77130c",
+      "dependsOn" : [
+        "8262831b-af23-4fbe-9be3-9ddadad6aba1"
+      ]
+    },
+    {
+      "ref" : "a26bd3fd-6d0b-417a-b5d6-2f39f6e110b1",
+      "dependsOn" : [
+        "2ba678f6-628c-4264-9f79-875e09a5f901"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+ "corpus": "cbom.fr v0.1",
+ "date": "2026-12-06",
+ "unite": "couple (fichier, famille d'algorithme ou de protocole)",
+ "familles": [
+  "RSA",
+  "EC",
+  "X25519",
+  "Ed25519",
+  "ML-KEM",
+  "ML-DSA",
+  "X25519MLKEM768",
+  "MLKEM768X25519-SSH",
+  "AES",
+  "SHA-2",
+  "HMAC",
+  "TLS",
+  "SSH"
+ ],
+ "attendus": {
+  "python/operations.py": [
+   "RSA",
+   "EC",
+   "X25519",
+   "AES",
+   "SHA-2",
+   "ML-KEM"
+  ],
+  "java/src/main/java/fr/cbom/banc/Operations.java": [
+   "RSA",
+   "EC",
+   "X25519",
+   "AES",
+   "SHA-2",
+   "ML-KEM"
+  ],
+  "go/main.go": [
+   "RSA",
+   "EC",
+   "X25519",
+   "AES",
+   "SHA-2",
+   "ML-KEM"
+  ],
+  "c/operations.c": [
+   "RSA",
+   "EC",
+   "X25519",
+   "AES",
+   "SHA-2",
+   "ML-KEM",
+   "ML-DSA"
+  ],
+  "config/nginx.conf": [
+   "TLS",
+   "X25519MLKEM768",
+   "X25519"
+  ],
+  "config/openssl.cnf": [
+   "TLS",
+   "X25519MLKEM768",
+   "X25519",
+   "EC",
+   "AES",
+   "SHA-2"
+  ],
+  "config/sshd_config": [
+   "SSH",
+   "MLKEM768X25519-SSH",
+   "X25519",
+   "Ed25519",
+   "AES",
+   "SHA-2",
+   "HMAC"
+  ],
+  "certs/serveur-rsa2048.pem": [
+   "RSA",
+   "SHA-2"
+  ],
+  "certs/serveur-rsa2048.key": [
+   "RSA"
+  ],
+  "certs/client-ecdsa-p256.pem": [
+   "EC",
+   "SHA-2"
+  ],
+  "certs/client-ecdsa-p256.key": [
+   "EC"
+  ],
+  "certs/signature-ml-dsa-65.pem": [
+   "ML-DSA"
+  ],
+  "certs/signature-ml-dsa-65.key": [
+   "ML-DSA"
+  ],
+  "Dockerfile": []
+ },
+ "parametres": {
+  "RSA": "2048 bits",
+  "EC": "P-256",
+  "ML-KEM": "ML-KEM-768",
+  "ML-DSA": "ML-DSA-65",
+  "AES": "256 bits (GCM)",
+  "SHA-2": "SHA-256 (SHA-384 dans openssl.cnf)"
+ },
+ "categories": {
+  "code (Python, Java, Go)": [
+   "python/operations.py",
+   "java/src/main/java/fr/cbom/banc/Operations.java",
+   "go/main.go"
+  ],
+  "code C": [
+   "c/operations.c"
+  ],
+  "configuration OpenSSL": [
+   "config/openssl.cnf"
+  ],
+  "autres configurations (nginx, OpenSSH)": [
+   "config/nginx.conf",
+   "config/sshd_config"
+  ],
+  "certificats et cles": [
+   "certs/serveur-rsa2048.pem",
+   "certs/serveur-rsa2048.key",
+   "certs/client-ecdsa-p256.pem",
+   "certs/client-ecdsa-p256.key",
+   "certs/signature-ml-dsa-65.pem",
+   "certs/signature-ml-dsa-65.key"
+  ],
+  "temoin negatif": [
+   "Dockerfile"
+  ]
+ },
+ "total_attendus": 49
+}

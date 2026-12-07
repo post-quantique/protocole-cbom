@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Merci de citer ainsi : post-quantique.fr, « Protocole ouvert de contre-expertise d'inventaire cryptographique (CBOM) », version 0.1, cbom.fr, 6 décembre 2026. Licence CC BY 4.0."
+title: "Protocole ouvert de contre-expertise d'inventaire cryptographique (CBOM)"
+type: software
+authors:
+  - name: "post-quantique.fr"
+    email: "contact@post-quantique.fr"
+    website: "https://post-quantique.fr/"
+version: "0.1"
+date-released: "2026-12-06"
+license: CC-BY-4.0
+url: "https://cbom.fr/protocole"
+keywords:
+  - CBOM
+  - inventaire cryptographique
+  - CycloneDX
+  - cryptographie post-quantique
+  - ML-DSA
+  - ML-KEM
